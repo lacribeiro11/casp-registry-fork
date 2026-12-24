@@ -5,7 +5,7 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends curl \
     && rm -rf /var/lib/apt/lists/* \
     && groupadd --system app \
-    && useradd --system --gid app --uid 1001 app \
+    && useradd --system --gid app --uid 1001 app
 
 COPY --chown=app:app ./target/registry.jar /app.jar
 
