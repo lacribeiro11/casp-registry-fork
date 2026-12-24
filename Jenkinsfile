@@ -21,16 +21,6 @@ pipeline {
     }
 
     stages {
-        stage('Check Branch') {
-            steps {
-                script {
-                    if (env.BRANCH_NAME == 'main') {
-                        currentBuild.result = 'ABORTED'
-                    }
-                }
-            }
-        }
-
         stage('Maven Build') {
             steps {
                 script {
@@ -38,6 +28,7 @@ pipeline {
                 }
             }
         }
+
         stage('Docker Build and Push'){
             when {
                 branch 'develop'
@@ -46,6 +37,7 @@ pipeline {
                 buildImageAndPush(Service.REGISTRY)
             }
         }
+
         stage('Restart Service'){
             when {
                 branch 'develop'
